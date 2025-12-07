@@ -1,38 +1,59 @@
 import { useState } from 'react';
-import CategoryManager from './components/CategoryManager.jsx';
-import ProductManager from './components/ProductManager.jsx';
+import CategoryManager from './components/CategoryManager';
+import ProductManager from './components/ProductManager';
+import POSSystem from './components/POSSystem'; // <--- Importar el nuevo componente
 
 function App() {
-  // Estado simple para forzar recargas cuando se crea algo nuevo
+  const [activeTab, setActiveTab] = useState('inventory'); // 'inventory' o 'pos'
   const [refresh, setRefresh] = useState(0);
 
   const triggerRefresh = () => setRefresh(prev => prev + 1);
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
-      <header style={{ textAlign: 'center', marginBottom: '30px', borderBottom: '2px solid #333', paddingBottom: '20px' }}>
+    <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
+      <header style={{ textAlign: 'center', marginBottom: '20px', borderBottom: '2px solid #333', paddingBottom: '20px' }}>
         <h1>📦 StockFlow ERP</h1>
-        <p>Panel de Control de Inventario</p>
+
+        {/* Navegación Simple */}
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginTop: '15px' }}>
+          <button
+            onClick={() => setActiveTab('inventory')}
+            style={{
+              padding: '10px 20px',
+              background: activeTab === 'inventory' ? '#333' : '#eee',
+              color: activeTab === 'inventory' ? 'white' : 'black',
+              border: 'none', borderRadius: '5px', cursor: 'pointer'
+            }}
+          >
+            📝 Gestión de Inventario
+          </button>
+          <button
+            onClick={() => setActiveTab('pos')}
+            style={{
+              padding: '10px 20px',
+              background: activeTab === 'pos' ? '#007bff' : '#eee',
+              color: activeTab === 'pos' ? 'white' : 'black',
+              border: 'none', borderRadius: '5px', cursor: 'pointer'
+            }}
+          >
+            🛒 Punto de Venta (Caja)
+          </button>
+        </div>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '30px' }}>
-        {/* Columna Izquierda: Categorías */}
-        <div>
-          <CategoryManager onCategoryAdded={triggerRefresh} />
-
-          <div style={{ background: '#eeffff', padding: '15px', borderRadius: '8px' }}>
-            <h4>💡 Tip Rápido</h4>
-            <p style={{ fontSize: '0.9em' }}>
-              Asegúrate de crear al menos una categoría antes de intentar registrar productos.
-            </p>
+      {/* Renderizado Condicional */}
+      {activeTab === 'inventory' ? (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '30px' }}>
+          <div>
+            <CategoryManager onCategoryAdded={triggerRefresh} />
+          </div>
+          <div>
+            <ProductManager refreshTrigger={refresh} />
           </div>
         </div>
-
-        {/* Columna Derecha: Productos */}
-        <div>
-          <ProductManager refreshTrigger={refresh} />
-        </div>
-      </div>
+      ) : (
+        <POSSystem />
+      )}
     </div>
   );
 }

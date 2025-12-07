@@ -92,3 +92,13 @@ stockflow-core/
 - Cálculo automático de subtotales y totales.
 - [x] Módulo de Autenticación (`auth.py`): Registro de vendedores (`seller`).
 - [x] Generación de datos semilla (Primer usuario vendedor creado).
+
+*Fase 2: Frontend & UX*
+- [x] Componente `POSSystem`:
+  - Interfaz de "Caja" dividida (Catálogo vs. Ticket).
+  - Lógica de Carrito de Compras en memoria (React State).
+  - Cálculo de totales en tiempo real.
+- [x] Integración Transaccional:
+  - Comunicación con endpoint de ventas.
+  - Actualización automática de inventario tras la venta.
+- [x] Navegación: Sistema de pestañas para alternar entre Gestión y Venta.
