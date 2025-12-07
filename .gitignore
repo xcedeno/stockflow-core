@@ -1,0 +1,23 @@
+# --- General ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Python / Flask ---
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.env            # ¡CRÍTICO: No subir claves de DB!
+backend/.pytest_cache/
+
+# --- Node / React ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/npm-debug.log*
+
+# --- Docker / Database Data ---
+.docker/
+postgres_data/          # ¡IMPORTANTE! No subir los datos de la DB
