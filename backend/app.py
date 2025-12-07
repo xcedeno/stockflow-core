@@ -1,14 +1,8 @@
-from flask import Flask
 from flask_cors import CORS
-import os
-# Asumimos que tienes el application factory pattern o una app simple para probar
-app = Flask(__name__)
-CORS(app)
+from src import create_app
 
-@app.route('/')
-def hello():
-    db_url = os.environ.get('DATABASE_URL')
-    return f"Conectado a Postgres en: {db_url}"
+app = create_app()
+CORS(app)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
