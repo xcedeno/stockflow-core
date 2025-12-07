@@ -1,16 +1,69 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 📦 StockFlow Core
+### Sistema de Inventario y Facturación (Mini ERP)
 
-Currently, two official plugins are available:
+> **Financiero • Relacional • Reportes PDF**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0-000000?style=for-the-badge&logo=flask&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-336791?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-## React Compiler
+</div>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📖 Descripción
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**StockFlow** es una plataforma de gestión empresarial diseñada para administrar el ciclo de vida de productos y ventas. A diferencia de gestores de tareas simples, este sistema implementa lógica de negocio compleja para garantizar la integridad financiera.
+
+El proyecto simula un entorno de producción real utilizando **PostgreSQL** para manejar relaciones estrictas, control de stock (entradas/salidas) y generación de facturas legales en formato digital.
+
+---
+
+## 🛠️ Stack Tecnológico (Nivel 2)
+
+| Área | Tecnología | Propósito en el Proyecto |
+| :--- | :--- | :--- |
+| **Base de Datos** | 🐘 **PostgreSQL** | Motor relacional robusto para integridad de transacciones financieras. |
+| **Backend** | 🐍 **Flask + Psycopg2** | API REST con drivers nativos de Postgres y SQLAlchemy. |
+| **Frontend** | ⚛️ **React + Vite** | Interfaz de gestión administrativa (Dashboard & POS). |
+| **Infraestructura** | 🐳 **Docker Compose** | Stack de 3 servicios: `db`, `backend`, `frontend`. |
+| **Reportes** | 📄 **ReportLab** (Futuro) | Generación de PDFs para facturación y reportes de inventario. |
+
+---
+
+## ⚡ Instalación y Despliegue
+
+### 1. Prerrequisitos
+* Docker Desktop.
+* Git.
+
+### 2. Levantar la Infraestructura
+Este comando levantará la base de datos PostgreSQL, el Backend y el Frontend simultáneamente.
+
+```bash
+docker-compose up --build
+
+stockflow-core/
+├── 🐳 docker-compose.yml      # Orquestador de 3 servicios
+├── 📂 backend/                
+│   ├── src/config.py          # Conexión via DATABASE_URL
+│   ├── requirements.txt       # Incluye psycopg2-binary
+│   └── Dockerfile             # Python 3.11 Slim
+└── 📂 frontend/               
+    ├── vite.config.js         # Configurado para Docker Host
+    └── Dockerfile             # Node 20 Alpine
+
+    **Sprint 2: Modelado Relacional (Completado)**
+- [x] Arquitectura de Modelos Modular (`models/auth.py`, `models/inventory.py`, `models/sales.py`).
+- [x] Definición de Tablas Maestras:
+  - `User` (Roles y Auth).
+  - `Client` (Datos fiscales).
+  - `Category` & `Product` (Inventario).
+- [x] Definición de Tablas Transaccionales:
+  - `Invoice` (Cabecera de Factura).
+  - `InvoiceItem` (Detalle de Factura con integridad referencial).
+- [x] Migración exitosa a PostgreSQL usando Alembic.
