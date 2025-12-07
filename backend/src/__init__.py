@@ -6,6 +6,7 @@ from src.extensions import db, migrate, jwt
 from src.models.auth import User
 from src.models.inventory import Category, Product
 from src.models.sales import Client, Invoice, InvoiceItem
+from src.api import inventory
 
 def create_app(config_class=Config):
     app = Flask(__name__)
@@ -20,4 +21,5 @@ def create_app(config_class=Config):
     def hello():
         return {"status": "StockFlow API Running"}
 
+    app.register_blueprint(inventory.bp)
     return app
