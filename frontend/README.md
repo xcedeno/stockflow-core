@@ -67,3 +67,18 @@ stockflow-core/
   - `Invoice` (Cabecera de Factura).
   - `InvoiceItem` (Detalle de Factura con integridad referencial).
 - [x] Migración exitosa a PostgreSQL usando Alembic.
+
+
+    **Sprint 3: API de Inventario (Completado)**
+    - [x] Implementación de `inventory.py` Blueprint.
+    - [x] Endpoint `POST /categories`: Validación de duplicados y persistencia.
+    - [x] Endpoint `POST /products`: Validación de SKU único y Foreign Key de categoría.
+    - [x] Serialización JSON de productos (`to_dict`).
+
+    **Sprint 4: Frontend de Gestión (Completado)**
+    - [x] Configuración de cliente HTTP (`Axios`) con URL base dinámica.
+    - [x] Componente `CategoryManager`: Interfaz para creación rápida de categorías.
+    - [x] Componente `ProductManager`:
+      - Listado tabular de stock en tiempo real.
+      - Formulario de alta de productos con selectores dinámicos.
+    - [x] UX/UI: Panel administrativo con actualización automática (Hot Refresh) tras cada acción.
