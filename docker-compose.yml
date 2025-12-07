@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # 1. Base de Datos (PostgreSQL)
+  db:
+    image: postgres:15-alpine
+    container_name: stockflow-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: stockflow_db
+    ports:
+      - "5432:5432" # Para que puedas ver la DB desde tu PC con DBeaver/PgAdmin
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persistencia de datos
+
+  # 2. Backend (Flask)
+  backend:
+    build: ./backend
+    container_name: stockflow-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    environment:
+      # URL de conexión: postgresql://usuario:pass@NOMBRE_SERVICIO_DOCKER:puerto/nombre_db
+      - DATABASE_URL=postgresql://admin:adminpassword@db:5432/stockflow_db
+      - SECRET_KEY=dev_secret_key
+    depends_on:
+      - db # Espera a que la DB arranque
+
+  # 3. Frontend (React)
+  frontend:
+    build: ./frontend
+    container_name: stockflow-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+
+volumes:
+  postgres_data: # Definición del volumen para la DB
